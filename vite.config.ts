@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
       rollupOptions: {
         input: Object.fromEntries([
-          'index', 'about-us', 'leadership', 'rental-management-services',
+          'index', 'index1', 'about-us', 'leadership', 'rental-management-services',
           'projects-and-home-services', 'press', 'blogs', 'privacy-policy',
           'terms-of-use', 'contact-us',
         ].map(name => [name, path.resolve(__dirname, `${name}.html`)])),

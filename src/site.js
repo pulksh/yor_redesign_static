@@ -35,6 +35,67 @@ document.querySelectorAll('img').forEach(image => {
   if (image.complete && image.naturalWidth === 0) fallback();
 });
 
+// Tabs: all panels are visible without JavaScript; this shows one at a time.
+document.querySelectorAll('[data-tabs]').forEach(root => {
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const select = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs.at(-1), true); }
+    });
+  });
+  select(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+});
+
+// Slider: a native scroll-snap row; buttons and dots are added on top.
+document.querySelectorAll('[data-slider]').forEach(root => {
+  const track = root.querySelector('[data-slider-track]');
+  const prev = root.querySelector('[data-slider-prev]');
+  const next = root.querySelector('[data-slider-next]');
+  const dotsBox = root.querySelector('[data-slider-dots]');
+  const items = [...track.children];
+  const stepSize = () => items[1] ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
+  // number of distinct scroll positions = items not visible at once + 1
+  const positions = () => Math.max(1, items.length - Math.round(track.clientWidth / stepSize()) + 1);
+  let target = 0;
+  const goTo = i => {
+    target = Math.min(Math.max(i, 0), positions() - 1);
+    track.scrollTo({ left: items[target].offsetLeft - items[0].offsetLeft });
+  };
+  prev.addEventListener('click', () => goTo(target - 1));
+  next.addEventListener('click', () => goTo(target + 1));
+  let dots = [];
+  const buildDots = () => {
+    if (!dotsBox || dots.length === positions()) return;
+    dots = Array.from({ length: positions() }, () => document.createElement('span'));
+    dotsBox.replaceChildren(...dots);
+  };
+  const update = () => {
+    buildDots();
+    const max = track.scrollWidth - track.clientWidth;
+    const index = Math.round(track.scrollLeft / stepSize());
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+    dots.forEach((d, i) => { d.className = 'h-2 rounded-full transition-all ' + (i === index ? 'w-6 bg-brand' : 'w-2 bg-slate-300'); });
+  };
+  track.addEventListener('scrollend', () => { target = Math.round(track.scrollLeft / stepSize()); update(); });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
+
 const form = document.querySelector('#enquiry-form');
 if (form) {
   // Disabled in HTML so a no-JavaScript visit cannot accidentally GET personal data.
