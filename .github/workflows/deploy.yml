@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Images (*.png, *.jpg, *.webp) are stored in Git LFS; without this
+          # the build would publish tiny LFS pointer files instead of images.
+          lfs: true
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
