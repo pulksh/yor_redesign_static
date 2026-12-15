@@ -96,6 +96,39 @@ document.querySelectorAll('[data-slider]').forEach(root => {
   update();
 });
 
+// Elfsight LinkedIn feed (blogs page): hide the "Free LinkedIn Feed Widget" link it
+// injects. It is hidden, not removed: removing a node the widget's React app owns
+// crashes the widget. The widget renders inside shadow roots, so watch those too.
+const elfsightFeed = document.querySelector('[class*="elfsight-app-"]');
+if (elfsightFeed) {
+  const badge = 'a[href^="https://elfsight.com/linkedin-feed-widget/"]';
+  const watched = new WeakSet();
+  let queued = false;
+  const purge = root => {
+    root.querySelectorAll(badge).forEach(link => {
+      if (link.style.getPropertyValue('display') !== 'none') link.style.setProperty('display', 'none', 'important');
+      link.setAttribute('aria-hidden', 'true');
+      link.tabIndex = -1;
+    });
+    root.querySelectorAll('*').forEach(el => {
+      if (!el.shadowRoot) return;
+      if (watched.has(el.shadowRoot)) purge(el.shadowRoot);
+      else watch(el.shadowRoot);
+    });
+  };
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; purge(elfsightFeed); });
+  };
+  function watch(root) {
+    watched.add(root);
+    new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+    purge(root);
+  }
+  watch(elfsightFeed);
+}
+
 const form = document.querySelector('#enquiry-form');
 if (form) {
   // Disabled in HTML so a no-JavaScript visit cannot accidentally GET personal data.
