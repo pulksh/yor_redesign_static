@@ -64,7 +64,7 @@ function header(current) {
       <a href="index.html" class="shrink-0 ${focus}" aria-label="YourOwnROOM home"><img data-logo src="/images/logo.png" alt="YourOwnROOM" width="151" height="57" class="h-auto w-[145px] lg:w-[155px]" /></a>
       <nav aria-label="Main navigation" class="hidden items-center gap-3 lg:flex">
         ${navLink('index', 'Home', current)}
-        ${dropdown('Services', [['projects-and-home-services', 'Projects & Home Services'], ['rental-management-services', 'Rental Management Services']])}
+        ${dropdown('Services', [['rental-management-services', 'Rental Management Services'], ['projects-and-home-services', 'Projects & Home Services']])}
         ${dropdown('Company', [['about-us', 'About Us'], ['leadership', 'Leadership']])}
         ${dropdown('Resources', [['press', 'Press'], ['blogs', 'Blogs']])}
         ${navLink('contact-us', 'Contact Us', current)}
@@ -83,8 +83,8 @@ function footer() {
   return `<!-- WordPress: extract footer into footer.php -->
   <footer class="border-t border-slate-200 bg-[#f7f9fb]">
     <div class="${wrap} grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.35fr]">
-      <div><a href="index.html" aria-label="YourOwnROOM home" class="${focus} inline-block"><img data-logo src="/images/logo.png" alt="YourOwnROOM" width="145" height="54" loading="lazy" class="w-[145px]" /></a><p class="mt-5 max-w-xs text-sm leading-6 text-copy">Better spaces. Happier homes.<br />Your trusted partner for home services and residential asset management.</p><p class="mt-4 flex items-center gap-2 text-xs font-medium text-copy"><span class="h-2 w-2 rounded-full bg-green-600"></span>Bengaluru &amp; Pune</p></div>
-      <div class="flex flex-col items-start"><h2 class="mb-4 text-sm font-bold">Our services</h2><a class="${textLink} font-normal text-copy" href="${projects}">Projects &amp; Home Services</a><a class="${textLink} font-normal text-copy" href="${rental}">Rental Management</a><a class="${textLink} font-normal text-copy" href="${contact()}">Request a quote</a></div>
+      <div><a href="index.html" aria-label="YourOwnROOM home" class="${focus} inline-block"><img data-logo src="/images/logo.png" alt="YourOwnROOM" width="145" height="54" loading="lazy" class="w-[145px]" /></a><p class="mt-5 max-w-xs text-sm leading-6 text-copy"><span class="font-semibold text-ink">Proptech Residential Asset Management</span><br />Your trusted partner for home services and residential asset management.</p><p class="mt-4 flex items-center gap-2 text-xs font-medium text-copy"><span class="h-2 w-2 rounded-full bg-green-600"></span>Bengaluru &amp; Pune</p></div>
+      <div class="flex flex-col items-start"><h2 class="mb-4 text-sm font-bold">Our services</h2><a class="${textLink} font-normal text-copy" href="${rental}">Rental Management</a><a class="${textLink} font-normal text-copy" href="${projects}">Projects &amp; Home Services</a><a class="${textLink} font-normal text-copy" href="${contact()}">Request a quote</a></div>
       <div class="flex flex-col items-start"><h2 class="mb-4 text-sm font-bold">Explore</h2>${[['about-us','About Us'],['leadership','Leadership'],['press','Press'],['blogs','Blogs'],['contact-us','Contact Us']].map(([file,label])=>`<a class="${textLink} font-normal text-copy" href="${file}.html">${label}</a>`).join('')}</div>
       <div><h2 class="mb-4 text-sm font-bold">Let’s talk about your home</h2><a class="${textLink}" href="mailto:pmo@yourownroom.com">pmo@yourownroom.com ${arrow}</a><p class="text-xs text-copy">Projects &amp; Home Services</p><a class="${textLink} mt-2" href="mailto:crm@yourownroom.com">crm@yourownroom.com ${arrow}</a><p class="text-xs text-copy">Rental Management</p><p class="mt-5 text-xs leading-6 text-copy">Mon–Fri: 10 AM–6 PM<br />Sat: 10 AM–1 PM<br />Closed Sundays &amp; public holidays.</p></div>
     </div>

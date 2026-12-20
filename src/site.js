@@ -212,3 +212,15 @@ if (form) {
     } catch { showStatus('Browser storage is unavailable. You can clear site data using your browser settings.'); }
   });
 }
+
+document.querySelectorAll('[data-readmore]').forEach((button) => {
+  const more = document.getElementById(button.getAttribute('aria-controls'));
+  if (!more) return;
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Show less' : 'Read more');
+    button.title = open ? 'Show less' : 'Read more';
+    more.hidden = !open;
+  });
+});
