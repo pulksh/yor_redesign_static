@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: Object.fromEntries([
           'index', 'index1', 'about-us', 'leadership', 'rental-management-services',
-          'projects-and-home-services', 'press', 'blogs', 'privacy-policy',
+          'projects-and-home-services', 'press', 'videos', 'blogs', 'privacy-policy',
           'terms-of-use', 'contact-us',
         ].map(name => [name, path.resolve(__dirname, `${name}.html`)])),
       },

@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const pages = [
   'index', 'about-us', 'leadership', 'rental-management-services',
-  'projects-and-home-services', 'press', 'blogs', 'privacy-policy',
+  'projects-and-home-services', 'press', 'videos', 'blogs', 'privacy-policy',
   'terms-of-use', 'contact-us',
 ];
 const titles = new Set();
@@ -42,4 +42,4 @@ for (const [key, file] of [['privacy', 'privacy-policy.html'], ['terms', 'terms-
     assert(documents.get(file).includes(escape(paragraph)), `${file}: missing source paragraph`);
   }
 }
-console.log('Passed: 10 complete HTML pages, unique metadata, local links/anchors/assets, full legal copy and static build output.');
+console.log('Passed: 11 complete HTML pages, unique metadata, local links/anchors/assets, full legal copy and static build output.');
