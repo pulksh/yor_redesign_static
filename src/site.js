@@ -65,17 +65,20 @@ document.querySelectorAll('[data-slider]').forEach(root => {
   const prev = root.querySelector('[data-slider-prev]');
   const next = root.querySelector('[data-slider-next]');
   const dotsBox = root.querySelector('[data-slider-dots]');
+  const count = root.querySelector('[data-slider-count]');
   const items = [...track.children];
   const stepSize = () => items[1] ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
   // number of distinct scroll positions = items not visible at once + 1
   const positions = () => Math.max(1, items.length - Math.round(track.clientWidth / stepSize()) + 1);
+  // long lists move a full view at a time instead of one card
+  const jump = () => root.hasAttribute('data-slider-paged') ? Math.max(1, Math.round(track.clientWidth / stepSize())) : 1;
   let target = 0;
   const goTo = i => {
     target = Math.min(Math.max(i, 0), positions() - 1);
     track.scrollTo({ left: items[target].offsetLeft - items[0].offsetLeft });
   };
-  prev.addEventListener('click', () => goTo(target - 1));
-  next.addEventListener('click', () => goTo(target + 1));
+  prev.addEventListener('click', () => goTo(target - jump()));
+  next.addEventListener('click', () => goTo(target + jump()));
   let dots = [];
   const buildDots = () => {
     if (!dotsBox || dots.length === positions()) return;
@@ -83,17 +86,35 @@ document.querySelectorAll('[data-slider]').forEach(root => {
     dotsBox.replaceChildren(...dots);
   };
   const update = () => {
+    if (!track.clientWidth) return; // inside a hidden tab
     buildDots();
     const max = track.scrollWidth - track.clientWidth;
     const index = Math.round(track.scrollLeft / stepSize());
     prev.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= max - 2;
+    if (count) {
+      const last = Math.min(index + jump(), items.length);
+      count.textContent = `Showing ${last - index > 1 ? `${index + 1}–${last}` : last} of ${items.length}`;
+    }
     dots.forEach((d, i) => { d.className = 'h-2 rounded-full transition-all ' + (i === index ? 'w-6 bg-brand' : 'w-2 bg-slate-300'); });
   };
   track.addEventListener('scrollend', () => { target = Math.round(track.scrollLeft / stepSize()); update(); });
   track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
+  // also fires when a hidden tab is shown
+  new ResizeObserver(update).observe(track);
   update();
+});
+
+// Long quotes: shortened here so the full text shows without JavaScript.
+document.querySelectorAll('[data-clamp]').forEach(quote => {
+  const button = quote.nextElementSibling;
+  quote.classList.add('line-clamp-7');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const open = !quote.classList.toggle('line-clamp-7');
+    button.setAttribute('aria-expanded', String(open));
+    button.firstChild.textContent = open ? 'Show less' : 'Read more';
+  });
 });
 
 // Elfsight LinkedIn feed (blogs page): hide the "Free LinkedIn Feed Widget" link it
