@@ -201,16 +201,6 @@ if (form) {
       showStatus('This browser cannot save your enquiry. Nothing was sent. Use “Open in email app” or email the team directly.');
     }
   });
-  document.querySelector('#clear-enquiries').addEventListener('click', () => {
-    try {
-      localStorage.removeItem('yor-template-enquiries');
-      // Remove drafts saved by the superseded React prototype as well.
-      localStorage.removeItem('yor-enquiries');
-      form.reset();
-      fillCategories();
-      showStatus('Local enquiry drafts cleared. The form has been reset.');
-    } catch { showStatus('Browser storage is unavailable. You can clear site data using your browser settings.'); }
-  });
 }
 
 document.querySelectorAll('[data-readmore]').forEach((button) => {
